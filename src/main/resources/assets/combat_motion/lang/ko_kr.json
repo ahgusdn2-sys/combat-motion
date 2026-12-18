@@ -1,7 +1,7 @@
 {
   "combat_motion.configuration.title": "전투 모션",
-  "combat_motion.configuration.hit1": "1타 - 대각 내려베기",
-  "combat_motion.configuration.hit2": "2타 - 가로베기",
-  "combat_motion.configuration.hit3": "3타 - 점프 내려찍기",
-  "combat_motion.configuration.general": "일반"
+  "combat_motion.configuration.general": "일반",
+  "item.combat_motion.iron_great_sword": "철 대검",
+  "item.combat_motion.diamond_great_sword": "다이아몬드 대검",
+  "item.combat_motion.netherite_great_sword": "네더라이트 대검"
 }

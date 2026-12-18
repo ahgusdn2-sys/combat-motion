@@ -95,6 +95,8 @@ public final class CombatMotionClient {
             if (payload.animation().equals(PlayMovePayload.STOP)) {
                 controller.stop();
             } else {
+                // A hold_on_last_frame motion (charging) leaves the controller paused.
+                controller.unpause();
                 controller.replaceAnimationWithFade(
                         AbstractFadeModifier.standardFadeIn(2, EasingType.EASE_IN_OUT_SINE), payload.animation());
             }
