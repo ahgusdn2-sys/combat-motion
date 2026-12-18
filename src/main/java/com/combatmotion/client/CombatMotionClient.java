@@ -125,9 +125,13 @@ public final class CombatMotionClient {
         Vec3 up = new Vec3(0, 1, 0);
         Vec3 base = entity.position();
         switch (hit) {
-            // Diagonal down slash: travels from upper right to lower left, arc bulging up-left.
-            case 0 -> SlashParticle.spawn(base.add(forward.scale(1.3)).add(0, 1.2, 0),
-                    right.scale(-1).subtract(up).normalize(), right.scale(-1).add(up).normalize(), 1.3f);
+            // Diagonal down slash: the blade tip circles the right shoulder from above the head
+            // down to the front-left, so the crescent follows that path.
+            case 0 -> SlashParticle.spawnArc(
+                    base.add(right.scale(0.35)).add(0, 1.4, 0),
+                    up.add(right.scale(0.4)).subtract(forward.scale(0.2)),
+                    forward.scale(0.8).subtract(right.scale(0.6)).subtract(up.scale(0.5)),
+                    1.4);
             // Horizontal slash: travels left to right, laid flat and bulging forward.
             case 1 -> SlashParticle.spawn(base.add(forward.scale(0.6)).add(0, 1.1, 0),
                     right, forward, 1.4f);

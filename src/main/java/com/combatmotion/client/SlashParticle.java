@@ -51,6 +51,23 @@ final class SlashParticle extends SingleQuadParticle {
         mc.particleEngine.add(new SlashParticle(mc.level, centre.add(normal.scale(-0.01)), sprites("l_"), back, halfSize));
     }
 
+    /**
+     * Lays the crescent on the circle the blade tip travels: centred on {@code pivot} (the shoulder),
+     * starting in direction {@code from} and ending in direction {@code to} (both from the pivot).
+     * The sprite's arc runs around a circle whose centre sits 18/32 of the half size below the sprite
+     * centre, with a mid radius of about 0.77 half sizes; the arc spans about 144 degrees.
+     */
+    static void spawnArc(Vec3 pivot, Vec3 from, Vec3 to, double radius) {
+        Vec3 a = from.normalize();
+        Vec3 b = to.normalize();
+        Vec3 mid = a.add(b).normalize();
+        Vec3 chord = b.subtract(a);
+        Vec3 travel = chord.subtract(mid.scale(chord.dot(mid))).normalize();
+        float halfSize = (float) (radius / 0.77);
+        Vec3 centre = pivot.add(mid.scale(halfSize * 18.0 / 32.0));
+        spawn(centre, travel, mid, halfSize);
+    }
+
     private static Quaternionf basis(Vec3 x, Vec3 y, Vec3 z) {
         Matrix3f m = new Matrix3f(
                 (float) x.x, (float) x.y, (float) x.z,
