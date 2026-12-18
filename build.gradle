@@ -50,7 +50,10 @@ neoForge {
 
 dependencies {
     // Compile against PAL, and have it in the dev client. Players install PAL themselves.
-    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}")
+    // transitive = false: PAL's own gson/netty/fastutil versions clash with the ones Minecraft pins.
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") { transitive = false }
+    implementation("com.zigythebird.playeranim:PlayerAnimationLibCore:${pal_version}") { transitive = false }
+    compileOnly("org.redlance.mochafloats:runtime:${molang_version}") { transitive = false }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
