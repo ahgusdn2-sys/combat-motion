@@ -76,7 +76,8 @@ public final class CombatMotionClient {
         }
         // Keep the first-person arm moving too: PAL draws the full motion only in third person.
         if (entity == mc.player) {
-            mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+            mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND,
+                    net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         }
     }
 

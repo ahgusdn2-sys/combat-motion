@@ -7,7 +7,7 @@ Epic Fight 스타일의 한손검 3타 콤보 모드 (Minecraft 26.3 / NeoForge 
 - 모션 재생에 [Player Animation Library](https://modrinth.com/mod/player-animation-library) 26.3판이 필요합니다(클라이언트만).
 
 ## 수치 바꾸기
-월드 폴더의 `serverconfig/combat_motion-server.toml`에서 타수별 데미지 배율, 사거리, 범위 각도, 넉백, 이동 감속을 바꿉니다.
+`config` 폴더의 `combat_motion` 설정 파일(멀티 서버는 서버 쪽 파일, 접속자에게 자동 동기화)에서 타수별 데미지 배율, 사거리, 범위 각도, 넉백, 이동 감속을 바꿉니다.
 
 ## 모션 원본
 `blockbench/steve_swordsman.bbmodel` — Blockbench 원본. 수정 후 Bedrock 애니메이션으로 내보내고 뼈 이름 `root`를 `body`로 바꿔

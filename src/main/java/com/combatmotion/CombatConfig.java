@@ -2,7 +2,7 @@ package com.combatmotion;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server-side combat numbers. Edit serverconfig/combat_motion-server.toml in the world folder. */
+/** Combat numbers. The server's file wins and is synced to players who join. */
 public final class CombatConfig {
     public static final ModConfigSpec SPEC;
 

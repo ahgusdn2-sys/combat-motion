@@ -14,7 +14,7 @@ public class CombatMotion {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public CombatMotion(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, CombatConfig.SPEC);
+        container.registerConfig(ModConfig.Type.SYNCED, CombatConfig.SPEC);
     }
 
     public static Identifier id(String path) {
