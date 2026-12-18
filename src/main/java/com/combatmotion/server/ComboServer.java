@@ -177,8 +177,11 @@ public final class ComboServer {
             weapon.hurtAndBreak(1, player, InteractionHand.MAIN_HAND.asEquipmentSlot());
         }
 
-        Vec3 fx = player.position().add(forward.scale(smash ? 1.5 : 1.2)).add(0, smash ? 0.2 : 1.0, 0);
-        level.sendParticles(smash ? ParticleTypes.EXPLOSION : ParticleTypes.SWEEP_ATTACK, fx.x, fx.y, fx.z, 1, 0, 0, 0, 0);
+        // The slash crescent is drawn by each client (SlashParticle); the server only adds the smash impact.
+        if (smash) {
+            Vec3 fx = player.position().add(forward.scale(1.5)).add(0, 0.2, 0);
+            level.sendParticles(ParticleTypes.EXPLOSION, fx.x, fx.y, fx.z, 1, 0, 0, 0, 0);
+        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 any ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_SWEEP,
                 SoundSource.PLAYERS, 1.0f, smash ? 0.8f : 1.0f + hit * 0.1f);

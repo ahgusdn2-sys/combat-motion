@@ -14,7 +14,17 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import com.zigythebird.playeranimcore.animation.layered.modifier.FirstPersonOffsetModifier;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,8 +49,18 @@ public final class CombatMotionClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, 1600,
-                avatar -> new PlayerAnimationController(avatar, (controller, state, animSetter) -> PlayState.STOP)));
+        event.enqueueWork(() -> PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, 1600, avatar -> {
+            PlayerAnimationController controller =
+                    new PlayerAnimationController(avatar, (c, state, animSetter) -> PlayState.STOP);
+            // First person: draw both arms and the held items from the animated model, kept in front of the camera.
+            controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+            controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
+                    .setShowRightArm(true).setShowLeftArm(true)
+                    .setShowRightItem(true).setShowLeftItem(true));
+            controller.setFirstPersonFollowsCamera(true);
+            controller.addModifierLast(new FirstPersonOffsetModifier());
+            return controller;
+        }));
     }
 
     @SubscribeEvent
@@ -74,10 +94,46 @@ public final class CombatMotionClient {
                     AbstractFadeModifier.standardFadeIn(2, EasingType.EASE_IN_OUT_SINE),
                     SWORD_COMBO[payload.hit()]);
         }
-        // Keep the first-person arm moving too: PAL draws the full motion only in third person.
-        if (entity == mc.player) {
-            mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND,
-                    net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        PENDING_SLASHES.add(new int[]{payload.entityId(), payload.hit(), ComboMoves.HIT_TICK[payload.hit()]});
+    }
+
+    /** Slash effects wait for the tick the blade connects. Entries: {entityId, hit, ticksLeft}. */
+    private static final List<int[]> PENDING_SLASHES = new ArrayList<>();
+
+    @SubscribeEvent
+    static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            PENDING_SLASHES.clear();
+            return;
+        }
+        if (mc.isPaused()) return;
+        for (Iterator<int[]> it = PENDING_SLASHES.iterator(); it.hasNext(); ) {
+            int[] p = it.next();
+            if (--p[2] > 0) continue;
+            it.remove();
+            Entity entity = mc.level.getEntity(p[0]);
+            if (entity != null && entity.isAlive()) spawnSlash(entity, p[1]);
+        }
+    }
+
+    /** Lays the crescent along the swing of each hit (see SlashParticle for the axes). */
+    private static void spawnSlash(Entity entity, int hit) {
+        float yaw = entity.getYRot() * Mth.DEG_TO_RAD;
+        Vec3 forward = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        Vec3 right = new Vec3(-Mth.cos(yaw), 0, -Mth.sin(yaw));
+        Vec3 up = new Vec3(0, 1, 0);
+        Vec3 base = entity.position();
+        switch (hit) {
+            // Diagonal down slash: travels from upper right to lower left, arc bulging up-left.
+            case 0 -> SlashParticle.spawn(base.add(forward.scale(1.3)).add(0, 1.2, 0),
+                    right.scale(-1).subtract(up).normalize(), right.scale(-1).add(up).normalize(), 1.3f);
+            // Horizontal slash: travels left to right, laid flat and bulging forward.
+            case 1 -> SlashParticle.spawn(base.add(forward.scale(0.6)).add(0, 1.1, 0),
+                    right, forward, 1.4f);
+            // Jump smash: travels top to bottom in front, bulging forward.
+            default -> SlashParticle.spawn(base.add(forward.scale(1.1)).add(0, 1.0, 0),
+                    up.scale(-1), forward, 1.3f);
         }
     }
 
