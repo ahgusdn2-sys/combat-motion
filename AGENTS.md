@@ -12,3 +12,4 @@
 - 모으기처럼 `hold_on_last_frame` 모션은 PAL 컨트롤러를 멈춰 두므로, 다음 모션 재생 전에 `unpause()`를 호출한다.
 - 대검 모델과 재질별 텍스처는 `tools/great_sword_texture.py`가 만든다(64×64, 면마다 1:1 픽셀, 팔레트는 바닐라 검 텍스처 기준). 모양이나 색을 바꿀 때는 이 스크립트를 고쳐 다시 실행한다. 바닐라 텍스처 파일 자체는 저장소에 넣지 않는다.
 - Blockbench에서 텍스처 해상도가 16이 아니면 면 UV는 텍스처 픽셀 단위로 넣는다(모델 JSON에는 픽셀/4처럼 0~16으로 환산).
+- 빌드된 jar는 Actions가 `builds` 브랜치에 올린다. 거기서 받아 사용자의 BrookTrail `mods` 폴더에 넣는다(E:/Users/NRCK-Joo/curseforge/minecraft/Instances/BrookTrail/mods).
