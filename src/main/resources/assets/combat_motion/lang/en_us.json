@@ -1,0 +1,7 @@
+{
+  "combat_motion.configuration.title": "Combat Motion",
+  "combat_motion.configuration.hit1": "Hit 1 - Diagonal slash",
+  "combat_motion.configuration.hit2": "Hit 2 - Horizontal slash",
+  "combat_motion.configuration.hit3": "Hit 3 - Jump smash",
+  "combat_motion.configuration.general": "General"
+}
