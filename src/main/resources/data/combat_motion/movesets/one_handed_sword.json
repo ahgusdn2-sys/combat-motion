@@ -1,0 +1,26 @@
+{
+  "weapons": "#combat_motion:one_handed_sword",
+  "start": { "tap": "slash_1" },
+  "moves": {
+    "slash_1": {
+      "animation": "combat_motion:sword_combo_1",
+      "length": 15, "chain": 9, "move_slow": 0.5,
+      "next": { "tap": "slash_2" },
+      "hits": [ { "tick": 6, "damage": 1.0, "range": 3.0, "arc": 90, "knockback": 0.4 } ],
+      "slashes": [ { "tick": 6, "type": "arc", "pivot": [0.35, 1.4, 0], "from": [0.4, 1, -0.2], "to": [-0.6, -0.5, 0.8], "radius": 1.4 } ]
+    },
+    "slash_2": {
+      "animation": "combat_motion:sword_combo_2",
+      "length": 15, "chain": 9, "move_slow": 0.5,
+      "next": { "tap": "slash_3" },
+      "hits": [ { "tick": 6, "damage": 1.1, "range": 3.0, "arc": 150, "knockback": 0.4 } ],
+      "slashes": [ { "tick": 6, "type": "plane", "centre": [0, 1.1, 0.6], "along": [1, 0, 0], "bulge": [0, 0, 1], "size": 1.4 } ]
+    },
+    "slash_3": {
+      "animation": "combat_motion:sword_combo_3",
+      "length": 21, "chain": 21, "move_slow": 0.5,
+      "hits": [ { "tick": 10, "damage": 1.6, "shape": "circle", "offset": 1.5, "range": 2.5, "knockback": 1.0, "impact": true } ],
+      "slashes": [ { "tick": 10, "type": "plane", "centre": [0, 1.0, 1.1], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.3 } ]
+    }
+  }
+}

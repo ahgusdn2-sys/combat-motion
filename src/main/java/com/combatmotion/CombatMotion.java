@@ -1,6 +1,7 @@
 package com.combatmotion;
 
 import com.mojang.logging.LogUtils;
+import com.combatmotion.item.CombatItems;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -15,6 +16,7 @@ public class CombatMotion {
 
     public CombatMotion(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SYNCED, CombatConfig.SPEC);
+        CombatItems.register(modBus);
     }
 
     public static Identifier id(String path) {

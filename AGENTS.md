@@ -1,6 +1,7 @@
 # 작업 규칙
 
-- 모션 파일과 `ComboMoves.java`의 틱 값(길이·타격·연결)은 항상 함께 맞춘다.
+- 모션 파일과 무브셋 파일(`data/combat_motion/movesets/*.json`)의 틱 값(length·chain·hits.tick·slashes.tick)은 항상 함께 맞춘다.
+- 무기 아이템은 해당 무기 종류 태그와 `combat_motion:combat_weapons` 태그에 모두 들어가야 한다(클라이언트가 이 태그로 좌클릭을 가져감).
 - Player Animation Library는 jar 안에 묶지 않는다(라이브러리가 그런 경우 강제 종료함). 의존성 선언만 한다.
 - 판정·데미지는 서버에서만 처리하고, 클라이언트는 공격 요청과 모션 재생만 한다.
 - PAL은 클라이언트 코드(`client` 패키지)에서만 참조한다. 서버에는 PAL이 없을 수 있다.

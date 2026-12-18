@@ -1,0 +1,49 @@
+{
+  "weapons": "#combat_motion:great_sword",
+  "start": { "tap": "overhead_slash", "hold": "charge" },
+  "moves": {
+    "overhead_slash": {
+      "animation": "combat_motion:gs_overhead_slash",
+      "length": 22, "chain": 14, "move_slow": 0.7,
+      "next": { "tap": "rising_slash", "hold": "charge" },
+      "hits": [ { "tick": 10, "damage": 1.3, "range": 3.5, "arc": 70, "knockback": 0.6 } ],
+      "slashes": [ { "tick": 10, "type": "plane", "centre": [0, 1.2, 1.4], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.7 } ]
+    },
+    "rising_slash": {
+      "animation": "combat_motion:gs_rising_slash",
+      "length": 20, "chain": 13, "move_slow": 0.7,
+      "next": { "tap": "spin_slash", "hold": "charge" },
+      "hits": [ { "tick": 8, "damage": 1.1, "range": 3.5, "arc": 140, "knockback": 0.5 } ],
+      "slashes": [ { "tick": 8, "type": "arc", "pivot": [0.35, 1.4, 0], "from": [-0.6, -0.6, 0.8], "to": [0.5, 1, 0.1], "radius": 1.9 } ]
+    },
+    "spin_slash": {
+      "animation": "combat_motion:gs_spin_slash",
+      "length": 28, "chain": 22, "move_slow": 0.8,
+      "next": { "hold": "charge" },
+      "hits": [ { "tick": 13, "damage": 1.5, "shape": "circle", "offset": 0, "range": 3.5, "knockback": 0.9 } ],
+      "slashes": [
+        { "tick": 12, "type": "plane", "centre": [0, 1.0, 0.7], "along": [1, 0, 0], "bulge": [0, 0, 1], "size": 1.9 },
+        { "tick": 14, "type": "plane", "centre": [0, 1.0, -0.7], "along": [-1, 0, 0], "bulge": [0, 0, -1], "size": 1.9 }
+      ]
+    },
+    "charge": {
+      "animation": "combat_motion:gs_charge",
+      "length": 1, "move_slow": 0.8,
+      "charge": { "levels": [12, 24, 36], "over": 48, "over_level": 2, "release": "charged_slash" }
+    },
+    "charged_slash": {
+      "animation": "combat_motion:gs_charged_slash",
+      "length": 22, "chain": 15, "move_slow": 0.8,
+      "next": { "tap": "rising_slash", "hold": "charge" },
+      "hits": [ {
+        "tick": 5,
+        "damage":    [1.3, 1.6, 2.2, 3.0],
+        "range":     [3.5, 3.5, 3.8, 4.5],
+        "arc":       [70,  70,  80,  110],
+        "knockback": [0.6, 0.8, 1.0, 1.6],
+        "impact": true
+      } ],
+      "slashes": [ { "tick": 5, "type": "plane", "centre": [0, 1.2, 1.5], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.9 } ]
+    }
+  }
+}
