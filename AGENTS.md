@@ -8,7 +8,7 @@
 - PAL 의존성은 transitive = false로 가져온다(PAL이 끌고 오는 gson·netty 등 버전이 마인크래프트 고정 버전과 충돌함).
 - 26.3 API 메모: 설정 종류는 `ModConfig.Type.SYNCED`(SERVER 없음), 팔 휘두르기는 `swing(hand, SwingAnimation.DEFAULT, true)`, `Entity.invulnerableTime`은 private이라 `META-INF/accesstransformer.cfg`로 연다.
 - 베기 이펙트는 바닐라 SWEEP_ATTACK(카메라를 향하는 그림이라 방향이 안 맞음)을 쓰지 않고, 클라이언트의 `SlashParticle`이 타격 틱에 휘두르는 면을 따라 그린다. 텍스처는 `textures/particle/slash/r_*`(왼→오), `l_*`(좌우 반전)이고 `assets/minecraft/atlases/particles.json`으로 파티클 아틀라스에 넣는다.
-- 모션 파일 규칙(대검 제외 — 대검은 위의 생성기로 만든다): Blockbench 원본은 `blockbench/`에 두고, Bedrock 애니메이션으로 내보낸 뒤 뼈 이름 `root`를 `body`로 바꾸고 `parents`(팔·머리·torso → waist)와 `model`(waist 피벗 [0,12,0])을 붙여 `player_animations/`에 넣는다. 애니메이션 이름이 곧 `combat_motion:<이름>` ID다.
+- 모션 파일 규칙(대검 제외 — 대검은 아래의 생성기로 만든다): Blockbench 원본은 `blockbench/`에 두고, Bedrock 애니메이션으로 내보낸 뒤 뼈 이름 `root`를 `body`로 바꾸고 `parents`(팔·머리·torso → waist)와 `model`(waist 피벗 [0,12,0])을 붙여 `player_animations/`에 넣는다. 애니메이션 이름이 곧 `combat_motion:<이름>` ID다.
 - 모으기처럼 `hold_on_last_frame` 모션은 PAL 컨트롤러를 멈춰 두므로, 다음 모션 재생 전에 `unpause()`를 호출한다.
 - 대검 모델과 재질별 텍스처는 `tools/great_sword_texture.py`가 만든다(64×64, 면마다 1:1 픽셀, 팔레트는 바닐라 검 텍스처 기준). 모양이나 색을 바꿀 때는 이 스크립트를 고쳐 다시 실행한다. 바닐라 텍스처 파일 자체는 저장소에 넣지 않는다.
 - Blockbench에서 텍스처 해상도가 16이 아니면 면 UV는 텍스처 픽셀 단위로 넣는다(모델 JSON에는 픽셀/4처럼 0~16으로 환산).
