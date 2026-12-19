@@ -8,12 +8,16 @@
 - PAL 의존성은 transitive = false로 가져온다(PAL이 끌고 오는 gson·netty 등 버전이 마인크래프트 고정 버전과 충돌함).
 - 26.3 API 메모: 설정 종류는 `ModConfig.Type.SYNCED`(SERVER 없음), 팔 휘두르기는 `swing(hand, SwingAnimation.DEFAULT, true)`, `Entity.invulnerableTime`은 private이라 `META-INF/accesstransformer.cfg`로 연다.
 - 베기 이펙트는 바닐라 SWEEP_ATTACK(카메라를 향하는 그림이라 방향이 안 맞음)을 쓰지 않고, 클라이언트의 `SlashParticle`이 타격 틱에 휘두르는 면을 따라 그린다. 텍스처는 `textures/particle/slash/r_*`(왼→오), `l_*`(좌우 반전)이고 `assets/minecraft/atlases/particles.json`으로 파티클 아틀라스에 넣는다.
-- 모션 파일 규칙: Blockbench 원본은 `blockbench/`에 두고, Bedrock 애니메이션으로 내보낸 뒤 뼈 이름 `root`를 `body`로 바꾸고 `parents`(팔·머리·torso → waist)와 `model`(waist 피벗 [0,12,0])을 붙여 `player_animations/`에 넣는다. 애니메이션 이름이 곧 `combat_motion:<이름>` ID다.
+- 모션 파일 규칙(대검 제외 — 대검은 위의 생성기로 만든다): Blockbench 원본은 `blockbench/`에 두고, Bedrock 애니메이션으로 내보낸 뒤 뼈 이름 `root`를 `body`로 바꾸고 `parents`(팔·머리·torso → waist)와 `model`(waist 피벗 [0,12,0])을 붙여 `player_animations/`에 넣는다. 애니메이션 이름이 곧 `combat_motion:<이름>` ID다.
 - 모으기처럼 `hold_on_last_frame` 모션은 PAL 컨트롤러를 멈춰 두므로, 다음 모션 재생 전에 `unpause()`를 호출한다.
 - 대검 모델과 재질별 텍스처는 `tools/great_sword_texture.py`가 만든다(64×64, 면마다 1:1 픽셀, 팔레트는 바닐라 검 텍스처 기준). 모양이나 색을 바꿀 때는 이 스크립트를 고쳐 다시 실행한다. 바닐라 텍스처 파일 자체는 저장소에 넣지 않는다.
 - Blockbench에서 텍스처 해상도가 16이 아니면 면 UV는 텍스처 픽셀 단위로 넣는다(모델 JSON에는 픽셀/4처럼 0~16으로 환산).
-- 빌드된 jar는 Actions가 `builds` 브랜치에 올린다. 거기서 받아 사용자의 BrookTrail `mods` 폴더에 넣는다(E:/Users/NRCK-Joo/curseforge/minecraft/Instances/BrookTrail/mods).
-- 몸 전체를 내리는 body 위치는 y -1~+1, z -1~+1 안에서만 쓴다(크게 내리면 게임에서 다리가 바닥에 묻히거나 몸이 떠 보임). 웅크림은 다리 각도로 표현한다.
-- 두 손 무기 모션: 양팔은 항상 손잡이로 모이게 대칭(오른팔 Z -28, 왼팔 Z +28, 왼팔 X는 오른팔보다 4 작게)으로 두고, 옆·대각 방향은 waist Y 비틀기로 만든다. 팔마다 다른 방향을 주면 손이 떨어지고 팔이 몸을 뚫는다.
+- 빌드된 jar는 Actions가 `builds` 브랜치에 올린다. 거기서 받아 사용자의 테스트 인스턴스 `mods` 폴더에 넣는다(지금 PC: C:/Users/ahgus/curseforge/minecraft/Instances/Motiontest/mods, 이전 PC: E:/Users/NRCK-Joo/.../BrookTrail/mods). 테스트 인스턴스에는 PAL과 Bendable Cuboids도 있어야 한다.
+- 무릎을 굽히지 않은 모션에서 body 위치는 y -1~+1, z -1~+1 안에서만 쓴다(다리를 편 채 크게 내리면 다리가 바닥에 묻힘).
+- 두 손 무기 모션은 팔 각도를 손으로 찍지 않는다. 팔을 85° 이상 들면 Z 회전으로는 손이 모이지 않는다(회전 순서 Z·Y·X라 앞으로 든 팔의 Z는 팔 축 둘레 회전이 됨). 대검은 `tools/gs_motion.py`에 "오른손 위치·칼날 방향·허리·다리" 자세표로 적고, 팔·팔꿈치·무기 각도는 매 프레임 역운동학으로 풀어 24fps로 굽는다. 검증은 `python3 tools/gs_motion.py <json> <pkl>` 후 `python3 tools/preview.py <pkl> <폴더>`(손 간격·칼 최저 높이·몸 뚫림 수치와 앞·옆·위 그림).
+- 마인크래프트 팔은 어깨에서 손까지 10px, 두 어깨 간격도 10px라 두 손은 몸 가운데(가슴·얼굴 앞)에서만 모인다. 손을 오른쪽 어깨 옆이나 머리 위 정가운데에 둘 수 없으니 "오른쪽에 멘 칼"은 허리 비틀기로, "머리 위로 든 칼"은 이마 앞 손 + 칼날 각도 125° 이하(더 눕히면 머리를 뚫음)로 만든다. 왼손은 오른손 아래 폼멜 쪽(2.5px)을 잡는다.
+- 휘두르는 면(N)은 실제로 지나가는 경로 위의 180° 미만으로 떨어진 두 방향으로 정한다. 짧은 쪽이 등 뒤로 넘어가면 날 방향이 거꾸로 잡힌다. 낮게 앞뒤로 넘어가는 칼은 중간 키를 몸 옆에 두지 않으면 발 밑으로 처진다.
+- 같은 회전의 오일러 표현이 프레임마다 바뀌면 게임이 그 사이를 선형 보간하며 칼이 한 바퀴 돈다. 무기 회전은 직전 프레임에 가까운 표현을 고르고, 바닐라 자세로 섞을 때는 회전 자체를 섞는다.
 - PAL의 bend(팔꿈치·무릎 굽힘)는 Bendable Cuboids(모드 ID `bendable_cuboids`, 클라이언트 필수 의존성)가 있어야 그려진다. bend 키프레임은 `[값, 0, 0]` 배열로 쓴다. 파일 값 기준 팔꿈치를 앞으로 굽히면 음수, 무릎을 뒤로 굽히면 양수다.
-- Bendable Cuboids는 손에 든 무기도 팔뚝 굽힘만큼 같이 돌리므로 rightItem X에서 그만큼 빼서 칼날 방향을 유지한다. 대검은 `tools/add_bends.py`로 넣는다(Blockbench에서 다시 내보낸 뒤 실행).
+- Bendable Cuboids는 손에 든 무기도 팔뚝 굽힘만큼 같이 돌린다(굽힘 지점은 팔 상자 가운데 y=18). 역운동학으로 무기 회전을 풀 때 팔뚝 행렬에 굽힘을 넣어 계산한다.
+- 무릎을 굽히면 발이 뜨므로 그만큼 body y를 내려 낮은 발을 땅에 붙인다(gs_motion.py가 계산). body z는 -1~+1 안에서만 쓴다.

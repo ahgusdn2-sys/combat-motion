@@ -1,91 +1,381 @@
 {
   "weapons": "#combat_motion:great_sword",
-  "start": { "tap": "overhead_slash", "hold": "charge" },
+  "start": {
+    "tap": "overhead_slash",
+    "hold": "charge"
+  },
   "moves": {
     "overhead_slash": {
       "animation": "combat_motion:gs_overhead_slash",
-      "length": 25, "chain": 19, "move_slow": 0.7,
-      "next": { "tap": "rising_slash", "hold": "charge" },
-      "hits": [ { "tick": 10, "damage": 1.3, "range": 3.5, "arc": 70, "knockback": 0.6 } ],
-      "slashes": [ { "tick": 10, "type": "plane", "centre": [0, 1.2, 1.4], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.7 } ]
+      "length": 42,
+      "chain": 27,
+      "move_slow": 0.7,
+      "next": {
+        "tap": "wide_slash",
+        "hold": "charge"
+      },
+      "hits": [
+        {
+          "tick": 18,
+          "damage": 1.3,
+          "range": 3.5,
+          "arc": 70,
+          "knockback": 0.6
+        }
+      ],
+      "slashes": [
+        {
+          "tick": 18,
+          "type": "plane",
+          "centre": [
+            0,
+            1.2,
+            1.4
+          ],
+          "along": [
+            0,
+            -1,
+            0
+          ],
+          "bulge": [
+            0,
+            0,
+            1
+          ],
+          "size": 1.7
+        }
+      ]
     },
     "rising_slash": {
       "animation": "combat_motion:gs_rising_slash",
-      "length": 24, "chain": 18, "move_slow": 0.7,
-      "next": { "tap": "wide_slash", "hold": "charge" },
-      "hits": [ { "tick": 10, "damage": 1.1, "range": 3.5, "arc": 120, "knockback": 0.5 } ],
-      "slashes": [ { "tick": 10, "type": "arc", "pivot": [0.35, 1.4, 0], "from": [-0.6, -0.6, 0.8], "to": [0.3, 1, -0.3], "radius": 1.9 } ]
+      "length": 41,
+      "chain": 26,
+      "move_slow": 0.7,
+      "next": {
+        "tap": "overhead_slash",
+        "hold": "charge"
+      },
+      "hits": [
+        {
+          "tick": 18,
+          "damage": 1.1,
+          "range": 3.5,
+          "arc": 120,
+          "knockback": 0.5
+        }
+      ],
+      "slashes": [
+        {
+          "tick": 18,
+          "type": "arc",
+          "pivot": [
+            0.35,
+            1.4,
+            0
+          ],
+          "from": [
+            0.7,
+            -0.6,
+            0.5
+          ],
+          "to": [
+            0.1,
+            1.0,
+            0.2
+          ],
+          "radius": 1.9
+        }
+      ]
     },
     "wide_slash": {
       "animation": "combat_motion:gs_wide_slash",
-      "length": 26, "chain": 20, "move_slow": 0.75,
-      "next": { "tap": "overhead_slash", "hold": "charge" },
-      "hits": [ { "tick": 10, "damage": 1.4, "range": 3.8, "arc": 160, "knockback": 0.8 } ],
-      "slashes": [ { "tick": 10, "type": "plane", "centre": [0, 1.1, 0.8], "along": [-1, 0, 0], "bulge": [0, 0, 1], "size": 2.0 } ]
+      "length": 43,
+      "chain": 27,
+      "move_slow": 0.75,
+      "next": {
+        "tap": "rising_slash",
+        "hold": "charge"
+      },
+      "hits": [
+        {
+          "tick": 19,
+          "damage": 1.4,
+          "range": 3.8,
+          "arc": 160,
+          "knockback": 0.8
+        }
+      ],
+      "slashes": [
+        {
+          "tick": 19,
+          "type": "plane",
+          "centre": [
+            0,
+            1.1,
+            0.8
+          ],
+          "along": [
+            -1,
+            0,
+            0
+          ],
+          "bulge": [
+            0,
+            0,
+            1
+          ],
+          "size": 2.0
+        }
+      ]
     },
-
     "charge": {
       "animation": "combat_motion:gs_charge",
-      "length": 1, "move_slow": 0.8,
-      "charge": { "levels": [12, 24, 36], "over": 48, "over_level": 2, "release": "charged_slash" }
+      "length": 1,
+      "move_slow": 0.8,
+      "charge": {
+        "levels": [
+          16,
+          32,
+          48
+        ],
+        "over": 64,
+        "over_level": 2,
+        "release": "charged_slash"
+      }
     },
     "charged_slash": {
       "animation": "combat_motion:gs_charged_slash",
-      "length": 20, "chain": 12, "move_slow": 0.8,
-      "next": { "tap": "rising_slash", "hold": "strong_charge" },
-      "hits": [ {
-        "tick": 4,
-        "damage":    [1.3, 1.6, 2.2, 3.0],
-        "range":     [3.5, 3.5, 3.8, 4.5],
-        "arc":       [70,  70,  80,  110],
-        "knockback": [0.6, 0.8, 1.0, 1.6],
-        "impact": true
-      } ],
-      "slashes": [ { "tick": 4, "type": "plane", "centre": [0, 1.2, 1.5], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.9 } ]
-    },
-
-    "strong_charge": {
-      "animation": "combat_motion:gs_strong_charge",
-      "length": 1, "move_slow": 0.85,
-      "charge": { "levels": [12, 24, 36], "over": 48, "over_level": 2, "release": "strong_charged_slash" }
-    },
-    "strong_charged_slash": {
-      "animation": "combat_motion:gs_strong_charged_slash",
-      "length": 22, "chain": 14, "move_slow": 0.85,
-      "next": { "tap": "rising_slash", "hold": "true_charge" },
-      "hits": [ {
-        "tick": 5,
-        "damage":    [1.5, 1.9, 2.6, 3.4],
-        "range":     [3.8, 3.8, 4.2, 4.8],
-        "arc":       [130, 130, 140, 160],
-        "knockback": [0.8, 1.0, 1.3, 1.8],
-        "impact": true
-      } ],
-      "slashes": [ { "tick": 5, "type": "arc", "pivot": [0.35, 1.4, 0], "from": [0.9, 0.5, 0.2], "to": [-0.6, -0.6, 0.7], "radius": 2.0 } ]
-    },
-
-    "true_charge": {
-      "animation": "combat_motion:gs_true_charge",
-      "length": 1, "move_slow": 0.9,
-      "charge": { "levels": [12, 24, 36], "over": 48, "over_level": 2, "release": "true_charged_slash" }
-    },
-    "true_charged_slash": {
-      "animation": "combat_motion:gs_true_charged_slash",
-      "length": 28, "chain": 24, "move_slow": 0.9,
+      "length": 36,
+      "chain": 19,
+      "move_slow": 0.8,
+      "next": {
+        "tap": "rising_slash",
+        "hold": "strong_charge"
+      },
       "hits": [
-        { "tick": 3, "damage": 0.6, "range": 3.0, "arc": 80, "knockback": 0.3 },
         {
-          "tick": 10,
-          "shape": "circle", "offset": 2.0,
-          "damage":    [2.0, 2.6, 3.4, 4.6],
-          "range":     [2.5, 2.5, 3.0, 3.8],
-          "knockback": [1.0, 1.3, 1.7, 2.4],
+          "tick": 6,
+          "damage": [
+            1.3,
+            1.6,
+            2.2,
+            3.0
+          ],
+          "range": [
+            3.5,
+            3.5,
+            3.8,
+            4.5
+          ],
+          "arc": [
+            70,
+            70,
+            80,
+            110
+          ],
+          "knockback": [
+            0.6,
+            0.8,
+            1.0,
+            1.6
+          ],
           "impact": true
         }
       ],
       "slashes": [
-        { "tick": 3, "type": "plane", "centre": [0, 1.3, 1.4], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 1.5 },
-        { "tick": 10, "type": "plane", "centre": [0, 1.3, 1.7], "along": [0, -1, 0], "bulge": [0, 0, 1], "size": 2.1 }
+        {
+          "tick": 6,
+          "type": "plane",
+          "centre": [
+            0,
+            1.2,
+            1.5
+          ],
+          "along": [
+            0,
+            -1,
+            0
+          ],
+          "bulge": [
+            0,
+            0,
+            1
+          ],
+          "size": 1.9
+        }
+      ]
+    },
+    "strong_charge": {
+      "animation": "combat_motion:gs_strong_charge",
+      "length": 1,
+      "move_slow": 0.85,
+      "charge": {
+        "levels": [
+          16,
+          32,
+          48
+        ],
+        "over": 64,
+        "over_level": 2,
+        "release": "strong_charged_slash"
+      }
+    },
+    "strong_charged_slash": {
+      "animation": "combat_motion:gs_strong_charged_slash",
+      "length": 39,
+      "chain": 21,
+      "move_slow": 0.85,
+      "next": {
+        "tap": "rising_slash",
+        "hold": "true_charge"
+      },
+      "hits": [
+        {
+          "tick": 7,
+          "damage": [
+            1.5,
+            1.9,
+            2.6,
+            3.4
+          ],
+          "range": [
+            3.8,
+            3.8,
+            4.2,
+            4.8
+          ],
+          "arc": [
+            130,
+            130,
+            140,
+            160
+          ],
+          "knockback": [
+            0.8,
+            1.0,
+            1.3,
+            1.8
+          ],
+          "impact": true
+        }
+      ],
+      "slashes": [
+        {
+          "tick": 7,
+          "type": "arc",
+          "pivot": [
+            0.35,
+            1.4,
+            0
+          ],
+          "from": [
+            0.9,
+            0.5,
+            0.2
+          ],
+          "to": [
+            -0.6,
+            -0.6,
+            0.7
+          ],
+          "radius": 2.0
+        }
+      ]
+    },
+    "true_charge": {
+      "animation": "combat_motion:gs_true_charge",
+      "length": 1,
+      "move_slow": 0.9,
+      "charge": {
+        "levels": [
+          16,
+          32,
+          48
+        ],
+        "over": 64,
+        "over_level": 2,
+        "release": "true_charged_slash"
+      }
+    },
+    "true_charged_slash": {
+      "animation": "combat_motion:gs_true_charged_slash",
+      "length": 47,
+      "chain": 37,
+      "move_slow": 0.9,
+      "hits": [
+        {
+          "tick": 2,
+          "damage": 0.6,
+          "range": 3.0,
+          "arc": 80,
+          "knockback": 0.3
+        },
+        {
+          "tick": 15,
+          "shape": "circle",
+          "offset": 2.0,
+          "damage": [
+            2.0,
+            2.6,
+            3.4,
+            4.6
+          ],
+          "range": [
+            2.5,
+            2.5,
+            3.0,
+            3.8
+          ],
+          "knockback": [
+            1.0,
+            1.3,
+            1.7,
+            2.4
+          ],
+          "impact": true
+        }
+      ],
+      "slashes": [
+        {
+          "tick": 2,
+          "type": "plane",
+          "centre": [
+            0,
+            1.3,
+            1.4
+          ],
+          "along": [
+            0,
+            -1,
+            0
+          ],
+          "bulge": [
+            0,
+            0,
+            1
+          ],
+          "size": 1.5
+        },
+        {
+          "tick": 15,
+          "type": "plane",
+          "centre": [
+            0,
+            1.3,
+            1.7
+          ],
+          "along": [
+            0,
+            -1,
+            0
+          ],
+          "bulge": [
+            0,
+            0,
+            1
+          ],
+          "size": 2.1
+        }
       ]
     }
   }
