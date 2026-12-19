@@ -31,3 +31,12 @@ Epic Fight style sword combos that every player can see.
     versionRange="[1.2.8,)"
     ordering="AFTER"
     side="CLIENT"
+
+# Great sword motions bend elbows and knees, and compensate the held item for it.
+# Without Bendable Cuboids the bends are not drawn and the blade angles would be off.
+[[dependencies.${mod_id}]]
+    modId="bendable_cuboids"
+    type="required"
+    versionRange="[2.0.4,)"
+    ordering="NONE"
+    side="CLIENT"

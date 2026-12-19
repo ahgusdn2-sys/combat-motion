@@ -15,4 +15,5 @@
 - 빌드된 jar는 Actions가 `builds` 브랜치에 올린다. 거기서 받아 사용자의 BrookTrail `mods` 폴더에 넣는다(E:/Users/NRCK-Joo/curseforge/minecraft/Instances/BrookTrail/mods).
 - 몸 전체를 내리는 body 위치는 y -1~+1, z -1~+1 안에서만 쓴다(크게 내리면 게임에서 다리가 바닥에 묻히거나 몸이 떠 보임). 웅크림은 다리 각도로 표현한다.
 - 두 손 무기 모션: 양팔은 항상 손잡이로 모이게 대칭(오른팔 Z -28, 왼팔 Z +28, 왼팔 X는 오른팔보다 4 작게)으로 두고, 옆·대각 방향은 waist Y 비틀기로 만든다. 팔마다 다른 방향을 주면 손이 떨어지고 팔이 몸을 뚫는다.
-- PAL의 bend(팔꿈치·무릎 굽힘)는 Bendable Cuboids 모드가 있어야 그려진다. 그 모드 없이 쓰는 모션은 bend 없이도 자연스러워야 한다.
+- PAL의 bend(팔꿈치·무릎 굽힘)는 Bendable Cuboids(모드 ID `bendable_cuboids`, 클라이언트 필수 의존성)가 있어야 그려진다. bend 키프레임은 `[값, 0, 0]` 배열로 쓴다. 파일 값 기준 팔꿈치를 앞으로 굽히면 음수, 무릎을 뒤로 굽히면 양수다.
+- Bendable Cuboids는 손에 든 무기도 팔뚝 굽힘만큼 같이 돌리므로 rightItem X에서 그만큼 빼서 칼날 방향을 유지한다. 대검은 `tools/add_bends.py`로 넣는다(Blockbench에서 다시 내보낸 뒤 실행).
