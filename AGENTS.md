@@ -14,3 +14,5 @@
 - Blockbench에서 텍스처 해상도가 16이 아니면 면 UV는 텍스처 픽셀 단위로 넣는다(모델 JSON에는 픽셀/4처럼 0~16으로 환산).
 - 빌드된 jar는 Actions가 `builds` 브랜치에 올린다. 거기서 받아 사용자의 BrookTrail `mods` 폴더에 넣는다(E:/Users/NRCK-Joo/curseforge/minecraft/Instances/BrookTrail/mods).
 - 몸 전체를 내리는 body 위치는 y -1~+1, z -1~+1 안에서만 쓴다(크게 내리면 게임에서 다리가 바닥에 묻히거나 몸이 떠 보임). 웅크림은 다리 각도로 표현한다.
+- 두 손 무기 모션: 양팔은 항상 손잡이로 모이게 대칭(오른팔 Z -28, 왼팔 Z +28, 왼팔 X는 오른팔보다 4 작게)으로 두고, 옆·대각 방향은 waist Y 비틀기로 만든다. 팔마다 다른 방향을 주면 손이 떨어지고 팔이 몸을 뚫는다.
+- PAL의 bend(팔꿈치·무릎 굽힘)는 Bendable Cuboids 모드가 있어야 그려진다. 그 모드 없이 쓰는 모션은 bend 없이도 자연스러워야 한다.
